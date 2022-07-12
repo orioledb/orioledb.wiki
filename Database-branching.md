@@ -23,16 +23,20 @@ The contents of `orioledb_branches` directory are read on startup and correspond
 
 This file should be located in the PostgreSQL data directory.  It should contain `n` lines for `n`-th level of the branch. Each line contains the path of the corresponding parent branch data directory.
 
-## `pg_backup_start_branch(path text)`
+## `pg_backup_start_branch(path text) returns pg_lsn`
 
 The new function `pg_backup_start_branch(path text)` will start the backup as usual, but with the following changes:
 
  * The checkpoint is not released after `pg_backup_stop()`.  The checkpoint is held till the branch is released by `pg_branch_release(path text)`.
  * It creates and fsync's the new file in the `orioledb_branches` directory.
 
-## `pg_branch_release(path text)`
+## `pg_branch_release(path text) returns bool`
 
 This function removes the corresponding branch file in the `orioledb_branches` directory.  It also releases the corresponding checkpoint if it becomes unreferenced.
+
+## `pg_branch_list(path text OUT, checkpoint_number OUT) returns SETOF record`
+
+This function lists all the branches of the current database instance.
 
 ## Downlinks
 
