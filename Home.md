@@ -1,3 +1,4 @@
-Welcome to the orioledb wiki!
+Welcome to the OrioleDB wiki!
 
-[[Database branching]]
+ * [[Database branching]]
+ * [[Parallel scan]]
